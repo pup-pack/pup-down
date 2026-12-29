@@ -1,7 +1,10 @@
 # ============================================================
+# SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+# SOURCE: https://github.com/pup-pack/templates
+# ============================================================
 # .github/workflows/release-pypi.yml (ALL-PY-SRC-PYPI-REPOS)
 # ============================================================
-# Updated: 2026-12-11 ADD RETRY
+# Updated: 2026-12-23
 #
 # WHY: Publish a tagged Python package release to PyPI.
 # REQ: Trigger ONLY on version tags like v1.2.3.
@@ -61,7 +64,7 @@ jobs:
         # OBS: No deep history needed here; the artifact is downloaded, not rebuilt.
 
       - name: A2) Download the built distribution
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         # OBS: Major must match the upload-artifact major in pre-release.yml.
         with:
           name: dist
@@ -96,7 +99,7 @@ jobs:
       - name: B1) Create GitHub Release and upload artifacts
         id: github-release
         continue-on-error: true
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
@@ -118,7 +121,7 @@ jobs:
 
       - name: B3) Retry GitHub Release and upload artifacts
         if: steps.github-release.outcome == 'failure'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
