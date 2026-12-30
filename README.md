@@ -85,56 +85,6 @@ uvx pup-down@latest --root C:\Repos\my-project
 uvx pup-down@latest --version
 ```
 
-## Developer Command Reference
-
-<details>
-<summary>Show command reference</summary>
-
-### In a machine terminal
-
-Open a machine terminal where you want the project:
-
-```shell
-git clone https://github.com/pup-pack/pup-down
-
-cd pup-down
-code .
-```
-
-### In a VS Code terminal
-
-```shell
-uv self update
-uv python pin 3.15
-
-uv python install
-uv lock --upgrade
-uv sync
-
-uvx prek install --force
-uvx prek update
-
-git add -A
-uvx prek run --all-files
-# repeat if changes were made
-uvx prek run --all-files
-
-# run locally to test
-uv run pup-down
-
-# types, tests, docs
-uv run ty check
-uv run python -m pytest
-uv run python -m zensical build
-
-# save progress
-git add -A
-git commit -m "update"
-git push -u origin main
-```
-
-</details>
-
 ## Annotations
 
 [.annotations/annotations.md](https://github.com/pup-pack/pup-down/blob/main/.annotations/annotations.md)
