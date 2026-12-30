@@ -32,6 +32,19 @@ version of a shared file.
 and identifies differences that may represent improvements that should
 be moved down into the templates.
 
+## Compare a Repository
+
+```shell
+# compare the current repository with the canonical templates
+uvx pup-down@latest
+
+# compare a repository in another folder
+uvx pup-down@latest --root C:\Repos\my-project
+
+# show the version
+uvx pup-down@latest --version
+```
+
 ## Design Model
 
 `pup-down` is intentionally read-only.
@@ -49,6 +62,7 @@ Typical results include:
 - `CURRENT` when the repository and template versions match.
 - `REPO NEWER` when the repository version changed more recently.
 - `TEMPLATE NEWER` when the template version changed more recently.
+- `DIFFERENT` when the versions differ but Git history cannot show which is newer.
 - `DELETED IN REPO` when a managed template file is absent from the repository.
 
 The result supports human review rather than automatic template modification.
@@ -64,6 +78,9 @@ The standard layer model increases in specificity:
 - `ALL` for files shared by all repositories.
 - `ALL-PY` for Python repository tooling.
 - `ALL-PY-SRC` for Python repositories with a `src/` package layout.
+- `ALL-PY-SRC-PYPI` for Python packages published to PyPI.
+
+SE Lean repositories also use `ALL-LEAN`.
 
 Layers are additive across managed files while allowing a more specific
 layer to supersede an earlier version of the same file.
@@ -84,4 +101,9 @@ current repository.
 
 ## See Also
 
-- [API](./api.md)
+- [API Reference](./api.md)
+- [Source Repository](https://github.com/pup-pack/pup-down)
+- [PyPI Package](https://pypi.org/project/pup-down/)
+- [Contributing](https://github.com/pup-pack/pup-down/blob/main/CONTRIBUTING.md)
+- [Changelog](https://github.com/pup-pack/pup-down/blob/main/CHANGELOG.md)
+- [Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)

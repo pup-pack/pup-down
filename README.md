@@ -25,6 +25,8 @@ width="110">
 > against canonical templates and lists the files the repo
 > has moved ahead on that may be worth copying back upstream.
 
+Part of the PUP Pack (Professional Upkeep of Projects).
+
 ## Purpose
 
 Professional Python repositories commonly share infrastructure such as:
@@ -54,7 +56,7 @@ A list of changes to possibly copy to the
 canonical template files is provided.
 
 Templates are fetched by **immutable commit SHA**,
-so an update always reflects the latest push to the template repository
+so a report always reflects the latest push to the template repository
 and every run is pinned to an exact template commit.
 
 Repo type is inferred from the presence of key files
@@ -64,6 +66,7 @@ For example:
 - ALL REPOS
 - `pyproject.toml` indicates ALL PY REPOS
 - `pyproject.toml` + `src` indicates ALL PY SRC REPOS
+- `pyproject.toml` + `src` + PyPI publishing metadata indicates ALL PY SRC PYPI REPOS
 
 ## Default Template Source
 
@@ -72,11 +75,14 @@ For example:
 ## Compare a Repo with Templates
 
 ```shell
-# compare with canonical templates
+# compare the current repository with the canonical templates
 uvx pup-down@latest
 
-# compare using the latest published pup-down version
-uvx pup-down@latest
+# compare a repository in another folder
+uvx pup-down@latest --root C:\Repos\my-project
+
+# show the version
+uvx pup-down@latest --version
 ```
 
 ## Developer Command Reference
@@ -105,13 +111,13 @@ uv python install
 uv lock --upgrade
 uv sync
 
-uv run pre-commit install
-uv run pre-commit autoupdate
+uvx prek install --force
+uvx prek update
 
 git add -A
-uv run pre-commit run --all-files
+uvx prek run --all-files
 # repeat if changes were made
-uv run pre-commit run --all-files
+uvx prek run --all-files
 
 # run locally to test
 uv run pup-down
@@ -129,18 +135,30 @@ git push -u origin main
 
 </details>
 
-## Documentation
-
-- [Documentation](https://pup-pack.github.io/pup-down/)
-
 ## Annotations
 
 [.annotations/annotations.md](https://github.com/pup-pack/pup-down/blob/main/.annotations/annotations.md)
+
+## Changelog
+
+[CHANGELOG.md](https://github.com/pup-pack/pup-down/blob/main/CHANGELOG.md)
 
 ## Citation
 
 [CITATION.cff](https://github.com/pup-pack/pup-down/blob/main/CITATION.cff)
 
+## Contributing
+
+[CONTRIBUTING.md](https://github.com/pup-pack/pup-down/blob/main/CONTRIBUTING.md)
+
+## Documentation
+
+[Documentation](https://pup-pack.github.io/pup-down/)
+
 ## License
 
 [MIT](https://github.com/pup-pack/pup-down/blob/main/LICENSE)
+
+## PUP Pack
+
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)

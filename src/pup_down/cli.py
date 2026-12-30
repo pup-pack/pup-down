@@ -12,7 +12,11 @@ uvx pup-down@latest
 
 import argparse
 from collections.abc import Sequence
+from importlib.metadata import version
 from pathlib import Path
+import sys
+
+from pup_core.base.errors import PupCoreError
 
 from pup_down.commands import update
 
@@ -29,6 +33,11 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {version('pup-down')}",
+    )
     parser.add_argument(
         "--root",
         type=Path,
@@ -75,12 +84,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    return update.run(
-        root=args.root,
-        templates=args.templates,
-        ref=args.ref,
-        templates_path=args.templates_path,
-    )
+    # WHY: A mistake such as a wrong path should give one clear line, not a traceback.
+    try:
+        return update.run(
+            root=args.root,
+            templates=args.templates,
+            ref=args.ref,
+            templates_path=args.templates_path,
+        )
+    except (PupCoreError, OSError, ValueError, RuntimeError) as exc:
+        print(f"[pup-down] ERROR: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

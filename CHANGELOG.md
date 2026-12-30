@@ -11,10 +11,27 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- `--version` option.
+
 ### Changed
 
 - Updated with pup-up.
-- Updated to pup-core v0.4.0.
+- Updated to pup-core v0.7.2.
+- Corrected README.md and docs/index.md.
+- Expanded CONTRIBUTING.md and linked it from README.md.
+- Updated `sit.ps1` and `sit.sh` to stop on type errors.
+
+### Fixed
+
+- Report mistakes such as a wrong `--root` or `--ref` in one clear line
+  instead of a traceback.
+- sbom action provides inspectable artifacts
 
 ---
 
@@ -80,6 +97,8 @@ Recommended on Windows. Keep tools updated and check Markdown (requires extra to
 ```shell
 git update-git-for-windows
 uv self update
+
+$env:GITHUB_TOKEN = gh auth token
 uvx pup-clean@latest
 uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
@@ -97,6 +116,8 @@ for security findings.
 Informational/ignored and some suppressed are fine.
 
 ```shell
+$env:GITHUB_TOKEN = gh auth token
+uvx pup-up@latest --write
 uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
 uvx zizmor@latest .github/
 ```
@@ -111,8 +132,7 @@ uvx --with packaging validate-pyproject pyproject.toml
 uvx pup-check@latest
 ```
 
-Preview documentation site. Click the provided web address <http://localhost:8000>.
-Hit CTRL+c to quit.
+Recommended. Check docs. CTRL+c to quit.
 
 ```shell
 uv run python -m zensical serve
@@ -127,6 +147,9 @@ uv run python -c "import shutil; from pathlib import Path; shutil.rmtree(Path('d
 
 uv build
 uvx twine check dist/*
+
+# run the built package
+uvx --from (Get-Item dist/*.whl).FullName pup-down --version
 ```
 
 <!-- markdownlint-enable MD013 -->
@@ -149,6 +172,11 @@ git push origin vX.Y.Z
 ### Task 4. Verify Publication
 
 Verify that the GitHub Release and PyPI publication succeeded.
+Confirm that PyPI serves the new version.
+
+```shell
+uvx pup-down@latest --version
+```
 
 ## Release Recovery (Only As Needed)
 
@@ -179,13 +207,14 @@ Use only to correct an erroneous tag, not to retry a failed workflow.
 Do not reuse versions already published to PyPI or archived by Zenodo.
 
 ```shell
-git tag -d vX.Z.Y
-git push origin :refs/tags/vX.Z.Y
+git tag -d vX.Y.Z
+git push origin :refs/tags/vX.Y.Z
 ```
 
 ## Links
 
-[Unreleased]: https://github.com/pup-pack/pup-down/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/pup-pack/pup-down/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/pup-pack/pup-down/releases/tag/v0.3.0
 [0.2.0]: https://github.com/pup-pack/pup-down/releases/tag/v0.2.0
 [0.1.0]: https://github.com/pup-pack/pup-down/releases/tag/v0.1.0
 
