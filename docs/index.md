@@ -106,4 +106,8 @@ current repository.
 - [PyPI Package](https://pypi.org/project/pup-down/)
 - [Contributing](https://github.com/pup-pack/pup-down/blob/main/CONTRIBUTING.md)
 - [Changelog](https://github.com/pup-pack/pup-down/blob/main/CHANGELOG.md)
-- [Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)
+
+## PUP Pack
+
+This command-line tool is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).

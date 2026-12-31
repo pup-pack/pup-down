@@ -111,4 +111,5 @@ uvx pup-down@latest --version
 
 ## PUP Pack
 
-[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)
+This command-line tool is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).
